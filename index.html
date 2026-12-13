@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kukai — Creative Learning Studio & AI Thinking Partner</title>
+  <meta name="description" content="A private, self-hosted AI learning partner and creative studio for curious minds of all ages. Voice + Live GenUI Canvas + Learning Streams + Living Knowledge Graph." />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #F6F6F3;
+      --surface: #FFFFFF;
+      --surface-2: #EFEFE9;
+      --border: #DCDCD3;
+      --text: #18181B;
+      --muted: #63636B;
+      --accent: #2563EB;
+      --accent-ink: #FFFFFF;
+      --mint: #10B981;
+      --marigold: #EAB308;
+      --coral: #EF4444;
+      --logo-stem: #18181B;
+      --logo-bg: #EFEFE9;
+    }
+    [data-theme="dark"] {
+      --bg: #111114;
+      --surface: #19191E;
+      --surface-2: #222229;
+      --border: #2E2E38;
+      --text: #F4F4F0;
+      --muted: #9494A3;
+      --accent: #3B82F6;
+      --accent-ink: #FFFFFF;
+      --mint: #34D399;
+      --marigold: #FACC15;
+      --coral: #F87171;
+      --logo-stem: #F4F4F0;
+      --logo-bg: #222229;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .brand svg { width: 32px; height: 32px; }
+    .nav { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+    button {
+      font-family: inherit;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+    .hero { padding: 64px 0 44px; }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      max-width: 740px;
+    }
+    .lead {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 0 28px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-link.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .btn-link:hover { text-decoration: none; border-color: var(--accent); }
+
+    section { padding: 32px 0; }
+    h2 { font-size: 22px; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .sub { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; }
+
+    .prompt-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    pre.prompt-text {
+      margin: 0;
+      padding: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 15.5px; letter-spacing: -0.01em; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .tier-price { font-size: 24px; font-weight: 700; margin: 6px 0 8px; letter-spacing: -0.02em; }
+    .tier-price span { font-size: 13px; font-weight: 500; color: var(--muted); }
+
+    footer {
+      margin-top: 40px;
+      padding: 24px 0 48px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="12" fill="var(--logo-bg)"/>
+          <rect x="11" y="9" width="11.5" height="46" fill="var(--logo-stem)"/>
+          <polygon points="38.5,9 53,9 22.5,39.5 22.5,25" fill="var(--accent)"/>
+          <polygon points="30,32 53,55 38.5,55 22.75,39.25" fill="var(--marigold)"/>
+          <circle cx="40.5" cy="32" r="4" fill="var(--coral)"/>
+        </svg>
+        <span>Kukai</span>
+      </a>
+      <nav class="nav">
+        <a href="https://github.com/kukai-school/kukai" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/kukai-school/kukai/blob/main/DEPLOY.md" target="_blank" rel="noopener">Deploy Guide</a>
+        <button id="themeBtn" title="Toggle Light / Dark">☾</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="kicker">
+          <span class="dot" style="background:var(--accent)"></span>
+          <span class="dot" style="background:var(--marigold)"></span>
+          <span class="dot" style="background:var(--coral)"></span>
+          Imagine · Create · Play · Share · Reflect
+        </div>
+        <h1>A creative learning studio &amp; AI thinking partner for curious minds of all ages.</h1>
+        <p class="lead">
+          Inspired by Seymour Papert's Constructionism and Mitchel Resnick's Lifelong Kindergarten — Kukai pairs voice conversation with a live Generative UI Canvas, Learning Streams, and a Living Knowledge Graph. Private, calm, and configurable by parents, mentors, or yourself.
+        </p>
+        <div class="cta-row">
+          <a class="btn-link primary" href="#agent-deploy">Deploy with your AI agent ↓</a>
+          <a class="btn-link" href="https://github.com/kukai-school/kukai" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </section>
+
+      <section id="agent-deploy">
+        <h2>Deploy in 3 Minutes with Your AI Agent</h2>
+        <p class="sub">Copy this prompt into a fresh Antigravity, Claude Code, Codex, or Cursor session. Your agent will ask a few quick questions, spin up a private <code>boxd</code> VM, and hand you ready links for any laptop, iPad, phone, or Omarchy desktop.</p>
+        <div class="prompt-box">
+          <div class="prompt-head">
+            <span>Prompt for your AI coding agent</span>
+            <button id="copyPromptBtn" class="primary">Copy prompt</button>
+          </div>
+          <pre id="agentPrompt" class="prompt-text">Deploy Kukai from https://github.com/kukai-school/kukai by reading and following DEPLOY.md on a new boxd VM.
+
+Before creating the VM, ask me for:
+1. Learner's name, age, and spoken languages
+2. Companion name and preferred Gemini TTS voice (default: Kukai / Puck)
+3. Who the Guide is (parent/guardian, mentor, or self-guided) and any quiet hours / daily rhythm limits
+4. Starting Learning Philosophy preset (Constructionist Studio, Socratic Explorer, Calm Waldorf Rhythm, or Structured Spiral)
+5. 2–3 starter Learning Streams to preload into the Curiosity Atlas
+6. Whether I want custom domains (e.g. kukai.mydomain.dev + play.mydomain.dev) or default boxd.sh URLs
+
+Then provision the boxd VM, configure isolated HTTPS origins, set secrets safely via boxd env, preload config.json + philosophy.yaml + learner_profile.md + starter Learning Streams, run setup.sh, verify /health, and give me the ready-to-open Studio URL and tokens.</pre>
+        </div>
+      </section>
+
+      <section>
+        <h2>How Kukai Works</h2>
+        <div class="grid">
+          <div class="card" style="border-top:3px solid var(--accent)">
+            <h3>Voice + Live GenUI Canvas</h3>
+            <p>Talk naturally in any language while Kukai builds interactive physics toys, math manipulatives, games, concept cards, and curated distraction-free video explanations live on screen.</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--mint)">
+            <h3>Learning Streams &amp; Curiosity Atlas</h3>
+            <p>Jump into 3–5 active Learning Streams or ask anything. Explored topics light up and dynamically sprout 2–3 greyed-out Frontier Nodes — plus Cross-Stream Bridges connecting different worlds.</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--marigold)">
+            <h3>Philosophy &amp; Living Learner Profile</h3>
+            <p>Choose from 4 pedagogy presets and customize dials. Kukai continuously refines how this learner learns best and adapts each stream's Living Plan — never defaulting to textbook Chapter 1.</p>
+          </div>
+          <div class="card" style="border-top:3px solid var(--coral)">
+            <h3>Workshop &amp; Calm Tech</h3>
+            <p>Share creations with friends via an isolated public origin. Zero streaks, zero XP bars, zero red notification badges, and all personal data stays in plain files &amp; SQLite on your own VM.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Self-Hosted Today · Hosted Cloud Soon</h2>
+        <div class="tiers">
+          <div class="card">
+            <h3>Self-Hosted</h3>
+            <div class="tier-price">Free <span>personal, family &amp; friends</span></div>
+            <p>Source-available under PolyForm Noncommercial 1.0.0. Run on your own <code>boxd</code> + <code>agy</code> stack with full privacy.</p>
+          </div>
+          <div class="card">
+            <h3>Hosted BYOK</h3>
+            <div class="tier-price">$9 <span>/ mo · coming soon</span></div>
+            <p>Managed isolated VM, automatic HTTPS, backups, 1-click updates, and Guide Studio. Bring your own Gemini API key.</p>
+          </div>
+          <div class="card">
+            <h3>Hosted All-In</h3>
+            <div class="tier-price">$35 <span>/ mo · coming soon</span></div>
+            <p>Zero setup, zero API keys. Voice, Live GenUI Canvas, Image Gen, Living Atlas, and weekly Guide Digests included.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span><strong>Kukai</strong> (`kukai.school`) — Named after Kūkai (774–835), founder of Japan's first school open to everyone.</span>
+      <span><a href="https://github.com/kukai-school/kukai">GitHub</a> · <a href="https://github.com/kukai-school/kukai/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const btn = document.getElementById("themeBtn");
+    function setTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      btn.textContent = t === "dark" ? "☀" : "☾";
+    }
+    const saved = localStorage.getItem("kukai_site_theme");
+    setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    btn.onclick = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("kukai_site_theme", next);
+      setTheme(next);
+    };
+
+    const copyBtn = document.getElementById("copyPromptBtn");
+    copyBtn.onclick = async () => {
+      await navigator.clipboard.writeText(document.getElementById("agentPrompt").textContent);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => (copyBtn.textContent = "Copy prompt"), 1800);
+    };
+  </script>
+</body>
+</html>
