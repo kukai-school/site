@@ -4,160 +4,378 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kukai — Poke the universe.</title>
-  <meta name="description" content="A curiosity engine for the post-AI world. Voice, live explorable worlds, and a living map of your curiosity — built for the pleasure of finding things out." />
+  <meta name="description" content="Kukai is an open-source, self-hostable curiosity engine for the post-AI world, built for the pleasure of finding things out." />
   <link rel="icon" type="image/svg+xml" href="/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root, [data-theme="light"] {
-      --bg: #F6F6F3;
-      --surface: #FFFFFF;
-      --surface-2: #EFEFE9;
-      --border: #DCDCD3;
-      --text: #18181B;
-      --muted: #63636B;
-      --accent: #2563EB;
-      --accent-ink: #FFFFFF;
-      --marigold: #EAB308;
-      --coral: #EF4444;
-      --logo-stem: #18181B;
-      --logo-bg: #EFEFE9;
+      --bg: #F4F3EE;
+      --paper: #FAF9F5;
+      --ink: #141416;
+      --muted: #55555D;
+      --faint: #888890;
+      --rule: #D8D6CC;
+      --rule-strong: #141416;
+      --cobalt: #2563EB;
+      --marigold: #D99B00;
+      --coral: #E5483B;
+      --mint: #0D9468;
+      --logo-stem: #141416;
+      --logo-bg: #EAE8DF;
+      --canvas-bg: #EFEDE6;
+      --grid-dot: rgba(20, 20, 22, 0.11);
     }
     [data-theme="dark"] {
-      --bg: #111114;
-      --surface: #19191E;
-      --surface-2: #222229;
-      --border: #2E2E38;
-      --text: #F4F4F0;
-      --muted: #9494A3;
-      --accent: #3B82F6;
-      --accent-ink: #FFFFFF;
+      --bg: #0E0E11;
+      --paper: #141418;
+      --ink: #F2F1EC;
+      --muted: #9A9AA6;
+      --faint: #646470;
+      --rule: #26262F;
+      --rule-strong: #F2F1EC;
+      --cobalt: #3B82F6;
       --marigold: #FACC15;
       --coral: #F87171;
-      --logo-stem: #F4F4F0;
-      --logo-bg: #222229;
+      --mint: #34D399;
+      --logo-stem: #F2F1EC;
+      --logo-bg: #1D1D24;
+      --canvas-bg: #0A0A0D;
+      --grid-dot: rgba(242, 241, 236, 0.11);
     }
+
     * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
     body {
-      margin: 0;
       background: var(--bg);
-      color: var(--text);
-      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--cobalt); }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.9em;
+    }
+    .serif-em {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.18em;
+    }
+
+    .frame {
+      max-width: 1100px;
+      margin: 0 auto;
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      transition: background 0.2s ease, color 0.2s ease;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 780px; width: 100%; margin: 0 auto; padding: 0 24px; }
 
-    header {
+    /* Header */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--rule);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.02em; color: var(--text); }
-    .brand:hover { text-decoration: none; }
-    .brand svg { width: 32px; height: 32px; }
-    .nav { display: flex; align-items: center; gap: 14px; font-size: 14px; }
-    button {
-      font-family: inherit;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 13px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:hover { border-color: var(--accent); }
-    button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-
-    main { flex: 1; }
-    .hero { padding: 56px 0 32px; }
-    .kicker {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    h1 {
-      margin: 0 0 16px;
-      font-size: clamp(30px, 5vw, 44px);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-    }
-    .lead {
+      gap: 10px;
+      font-weight: 700;
       font-size: 17px;
-      color: var(--muted);
-      margin: 0;
-      max-width: 640px;
+      letter-spacing: -0.02em;
     }
-
-    .deploy-section { padding: 16px 0 40px; }
-    .prompt-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: 10px;
-      padding: 18px;
-    }
-    .prompt-head {
+    .brand svg { width: 28px; height: 28px; display: block; }
+    .nav {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 20px;
+      font-size: 14px;
+    }
+    .nav a { color: var(--muted); }
+    .nav a:hover { color: var(--ink); }
+    .btn-flat {
+      font-family: inherit;
       font-size: 13px;
+      font-weight: 500;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .btn-flat:hover { border-color: var(--ink); }
+    .btn-solid {
+      font-family: inherit;
+      font-size: 13.5px;
       font-weight: 600;
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      padding: 9px 16px;
+      cursor: pointer;
+    }
+    .btn-solid:hover { background: var(--cobalt); border-color: var(--cobalt); color: #FFFFFF; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-copy {
+      padding: 52px 36px 52px 28px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    h1 {
+      margin: 0 0 24px;
+      font-size: clamp(42px, 5.2vw, 66px);
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+    }
+    .copy-block {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.65;
       color: var(--muted);
+      max-width: 48ch;
+    }
+    .copy-block a {
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 1px;
+    }
+    .copy-block a:hover { color: var(--cobalt); border-color: var(--cobalt); }
+
+    /* Interactive Orbit Canvas */
+    .sandbox {
+      display: flex;
+      flex-direction: column;
+      background: var(--canvas-bg);
+    }
+    .stage {
+      position: relative;
+      flex: 1;
+      min-height: 380px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hint {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      font-size: 12px;
+      color: var(--faint);
+      pointer-events: none;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 12px 18px;
+      border-top: 1px solid var(--rule);
+      background: var(--paper);
+    }
+    .dial {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dial-row {
+      display: flex;
+      justify-content: space-between;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: var(--rule);
+      outline: none;
+      margin: 4px 0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--ink);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 11px;
+      height: 11px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Sections */
+    .sec-head {
+      padding: 24px 28px 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* Principles Grid */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--rule);
+    }
+    .rule-cell {
+      padding: 24px 28px;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .rule-cell:nth-child(3n) { border-right: none; }
+    .rule-cell.wide { grid-column: span 2; }
+    .rule-cell.last-row { border-bottom: none; }
+    .rule-num {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      color: var(--faint);
+      margin-bottom: 8px;
+    }
+    .rule-title {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.28;
+    }
+    .rule-body {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .rule-credit {
+      font-size: 12.5px;
+      color: var(--faint);
+    }
+
+    /* Deploy */
+    .deploy-grid {
+      display: grid;
+      grid-template-columns: 0.36fr 0.64fr;
+      border-bottom: 1px solid var(--rule);
+    }
+    .deploy-aside {
+      padding: 28px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .deploy-aside p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .deploy-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .deploy-actions a {
+      font-size: 13.5px;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .deploy-actions a:hover { color: var(--ink); }
+    .deploy-code {
+      padding: 24px 28px;
+      background: var(--paper);
     }
     pre.prompt-text {
       margin: 0;
-      padding: 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      padding: 18px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
       font-family: "JetBrains Mono", ui-monospace, monospace;
       font-size: 12.5px;
-      line-height: 1.55;
+      line-height: 1.6;
       white-space: pre-wrap;
       word-break: break-word;
-      color: var(--text);
+      color: var(--ink);
     }
 
+    /* Footer */
     footer {
-      padding: 22px 0 36px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--muted);
+      margin-top: auto;
+      padding: 18px 28px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { border-right: none; border-bottom: 1px solid var(--rule); padding: 36px 22px; }
+      .stage { min-height: 300px; }
+      .rules-grid { grid-template-columns: 1fr; }
+      .rule-cell, .rule-cell:nth-child(3n) { border-right: none; border-bottom: 1px solid var(--rule); }
+      .rule-cell.wide { grid-column: auto; }
+      .rule-cell:last-child { border-bottom: none; }
+      .deploy-grid { grid-template-columns: 1fr; }
+      .deploy-aside { border-right: none; border-bottom: 1px solid var(--rule); padding: 22px; }
+      .deploy-code { padding: 20px 22px; }
+      .topbar, .sec-head, footer { padding-left: 20px; padding-right: 20px; }
+      .frame { border-left: none; border-right: none; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap" style="display:flex; flex-direction:column; min-height:100dvh;">
-    <header>
+  <div class="frame">
+    <header class="topbar">
       <a class="brand" href="/">
         <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect width="64" height="64" rx="12" fill="var(--logo-bg)"/>
+          <rect width="64" height="64" rx="10" fill="var(--logo-bg)"/>
           <rect x="11" y="9" width="11.5" height="46" fill="var(--logo-stem)"/>
-          <polygon points="38.5,9 53,9 22.5,39.5 22.5,25" fill="var(--accent)"/>
+          <polygon points="38.5,9 53,9 22.5,39.5 22.5,25" fill="var(--cobalt)"/>
           <polygon points="30,32 53,55 38.5,55 22.75,39.25" fill="var(--marigold)"/>
           <circle cx="40.5" cy="32" r="4" fill="var(--coral)"/>
         </svg>
@@ -166,60 +384,161 @@
       <nav class="nav">
         <a href="https://github.com/kukai-school/kukai" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/kukai-school/kukai/blob/main/DEPLOY.md" target="_blank" rel="noopener">DEPLOY.md</a>
-        <button id="themeBtn" title="Toggle Light / Dark">☾</button>
+        <button id="themeBtn" class="btn-flat" title="Toggle Light / Dark">Dark</button>
       </nav>
     </header>
 
-    <main>
-      <section class="hero">
-        <div class="kicker">
-          <span class="dot" style="background:var(--accent)"></span>
-          <span class="dot" style="background:var(--marigold)"></span>
-          <span class="dot" style="background:var(--coral)"></span>
-          Poke the universe.
-        </div>
-        <h1>A curiosity engine for the post-AI world.</h1>
-        <p class="lead">
-          AI gave us instant answers. Kukai is built for what Feynman called <em>the pleasure of finding things out</em> — pairing voice conversation with live, pokeable explorable worlds, Learning Streams, and a living map of your curiosity. Self-hosted on your own <code>boxd</code> VM.
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Poke the<br/>universe.</h1>
+        <p class="copy-block">
+          Most learning experiences today are built to maximize skill or knowledge acquisition. In a post-AI world, that is a meaningless goal. Kukai is an open-source, self-hostable curiosity engine for the post-AI world — built around a different objective: maximizing
+          <a href="https://archive.org/details/ThePleasureOfFindingThingsOut_201809" target="_blank" rel="noopener"><span class="serif-em">the pleasure of finding things out</span></a>, with a companion that adapts to what you are interested in and how you learn best.
         </p>
-      </section>
+      </div>
 
-      <section class="deploy-section">
-        <div class="prompt-box">
-          <div class="prompt-head">
-            <span>Copy into a fresh AI coding agent session to deploy Kukai</span>
-            <button id="copyPromptBtn" class="primary">Copy prompt</button>
-          </div>
-          <pre id="agentPrompt" class="prompt-text">Deploy Kukai from https://github.com/kukai-school/kukai by reading and following DEPLOY.md on a new boxd VM.
+      <div class="sandbox" aria-label="Interactive orbital sandbox">
+        <div class="stage" id="stageWrap">
+          <canvas id="orbitCanvas"></canvas>
+          <div class="hint">Click and drag to launch a body</div>
+        </div>
+        <div class="controls">
+          <label class="dial">
+            <span class="dial-row"><span>Gravity</span><span id="gVal">1.0</span></span>
+            <input id="gSlider" type="range" min="0.2" max="2.4" step="0.1" value="1.0" />
+          </label>
+          <label class="dial">
+            <span class="dial-row"><span>Trails</span><span id="tVal">160</span></span>
+            <input id="tSlider" type="range" min="20" max="320" step="10" value="160" />
+          </label>
+          <button id="resetOrbit" class="btn-flat">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="sec-head">
+      <h2>Principles</h2>
+    </div>
+
+    <section class="rules-grid">
+      <article class="rule-cell">
+        <div>
+          <div class="rule-num">1.</div>
+          <h3 class="rule-title">Optimize for the pleasure of finding things out.</h3>
+          <p class="rule-body">Answers are cheap now; curiosity is not. Keep the spark alive longer than the explanation.</p>
+        </div>
+        <div class="rule-credit">Richard Feynman</div>
+      </article>
+
+      <article class="rule-cell">
+        <div>
+          <div class="rule-num">2.</div>
+          <h3 class="rule-title">Don't draw dead fish.</h3>
+          <p class="rule-body">If an idea can be poked, dragged, broken, and rebuilt as a live model, don't trap it in a wall of text.</p>
+        </div>
+        <div class="rule-credit">Bret Victor · Seymour Papert</div>
+      </article>
+
+      <article class="rule-cell">
+        <div>
+          <div class="rule-num">3.</div>
+          <h3 class="rule-title">A new perspective is worth 80 IQ points.</h3>
+          <p class="rule-body">Treat the computer as a dynamic medium, not paper under glass — build instruments that let you see a system from a new angle.</p>
+        </div>
+        <div class="rule-credit">Alan Kay</div>
+      </article>
+
+      <article class="rule-cell">
+        <div>
+          <div class="rule-num">4.</div>
+          <h3 class="rule-title">Creativity is as important as literacy.</h3>
+          <p class="rule-body">Math and physics are only half the universe. Jazz harmony, sketching, poetry, and story belong on the same workbench.</p>
+        </div>
+        <div class="rule-credit">Ken Robinson</div>
+      </article>
+
+      <article class="rule-cell">
+        <div>
+          <div class="rule-num">5.</div>
+          <h3 class="rule-title">Instruction is often the obstacle.</h3>
+          <p class="rule-body">Follow the spark, prepare the environment, keep the floor low and the ceiling high. Never force Chapter 1 of a generic textbook.</p>
+        </div>
+        <div class="rule-credit">Maria Montessori · Mitchel Resnick</div>
+      </article>
+
+      <article class="rule-cell">
+        <div>
+          <div class="rule-num">6.</div>
+          <h3 class="rule-title">Look for the system, not just the fact.</h3>
+          <p class="rule-body">Real understanding lives in feedback loops, leverage points, and bridges between worlds — like how guitar strings explain wave physics.</p>
+        </div>
+        <div class="rule-credit">Donella Meadows</div>
+      </article>
+
+      <article class="rule-cell wide last-row">
+        <div>
+          <div class="rule-num">7.</div>
+          <h3 class="rule-title">No gates, no caste, no single craft.</h3>
+          <p class="rule-body">Named after <strong>Kūkai</strong> (空海, 774–835) — polymath, calligrapher, engineer, and founder of <em>Shugei Shuchi-in</em>, Japan's first school open to everyone regardless of background.</p>
+        </div>
+        <div class="rule-credit">Kūkai</div>
+      </article>
+
+      <article class="rule-cell last-row" style="background:var(--paper);">
+        <div>
+          <div class="rule-num">8.</div>
+          <h3 class="rule-title">No dogma — rewrite the rules.</h3>
+          <p class="rule-body">Start from 6 editable presets (Constructionist, Montessori, Waldorf, Socratic, Feynman, Mastery) or write your own <code>philosophy.yaml</code>. One learner, optional Guides (parent, mentor, or self).</p>
+        </div>
+        <div class="rule-credit"><code>philosophy.yaml</code></div>
+      </article>
+    </section>
+
+    <div class="sec-head">
+      <h2>Self-host in 3 minutes</h2>
+    </div>
+
+    <section class="deploy-grid">
+      <div class="deploy-aside">
+        <p>
+          Runs on your own <code>boxd</code> VM with <code>agy</code>. Paste this prompt into a fresh AI coding agent session (Antigravity, Claude Code, Codex, or Cursor) to set up your private instance.
+        </p>
+        <div class="deploy-actions">
+          <button id="copyPromptBtn" class="btn-solid">Copy prompt</button>
+          <a href="https://github.com/kukai-school/kukai/blob/main/DEPLOY.md" target="_blank" rel="noopener">Or read DEPLOY.md</a>
+        </div>
+      </div>
+
+      <div class="deploy-code">
+        <pre id="agentPrompt" class="prompt-text">Deploy Kukai from https://github.com/kukai-school/kukai by reading and following DEPLOY.md on a new boxd VM.
 
 Before creating the VM, ask me for:
 1. Learner's name, age, and spoken languages
 2. Companion name and preferred Gemini TTS voice (default: Kukai / Puck)
 3. Who the Guide is (parent/guardian, mentor, or self-guided) and any quiet hours / daily rhythm limits
-4. Starting Learning Philosophy preset (Constructionist Studio, Montessori Prepared Studio, Calm Waldorf Rhythm, Socratic Explorer, Feynman First-Principles, or Structured Spiral & Mastery)
+4. Starting Learning Philosophy preset (Constructionist Studio, Montessori Prepared Studio, Calm Waldorf Rhythm, Socratic Explorer, Feynman First-Principles, or Structured Spiral &amp; Mastery) — or a custom philosophy
 5. 2–3 starter Learning Streams to preload into the Curiosity Atlas
 6. Whether I want custom domains (e.g. kukai.mydomain.dev + play.mydomain.dev) or default boxd.sh URLs
 
 Then provision the boxd VM, configure isolated HTTPS origins, set secrets safely via boxd env, preload config.json + philosophy.yaml + learner_profile.md + starter Learning Streams, run setup.sh, verify /health, and give me the ready-to-open Studio URL and tokens.</pre>
-        </div>
-      </section>
-    </main>
+      </div>
+    </section>
 
     <footer>
-      <span><strong>Kukai</strong> — Named after Kūkai (774–835), founder of Japan's first school open to everyone.</span>
-      <span><a href="https://github.com/kukai-school/kukai">GitHub</a> · <a href="https://github.com/kukai-school/kukai/blob/main/LICENSE">PolyForm Noncommercial 1.0.0</a></span>
+      <span>Kukai</span>
+      <span><a href="https://github.com/kukai-school/kukai" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/kukai-school/kukai/blob/main/LICENSE" target="_blank" rel="noopener">PolyForm Noncommercial 1.0.0</a></span>
     </footer>
   </div>
 
   <script>
-    const btn = document.getElementById("themeBtn");
+    const themeBtn = document.getElementById("themeBtn");
     function setTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
-      btn.textContent = t === "dark" ? "☀" : "☾";
+      themeBtn.textContent = t === "dark" ? "Light" : "Dark";
     }
-    const saved = localStorage.getItem("kukai_site_theme");
-    setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-    btn.onclick = () => {
+    const savedTheme = localStorage.getItem("kukai_site_theme");
+    setTheme(savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    themeBtn.onclick = () => {
       const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
       localStorage.setItem("kukai_site_theme", next);
       setTheme(next);
@@ -228,9 +547,169 @@ Then provision the boxd VM, configure isolated HTTPS origins, set secrets safely
     const copyBtn = document.getElementById("copyPromptBtn");
     copyBtn.onclick = async () => {
       await navigator.clipboard.writeText(document.getElementById("agentPrompt").textContent);
-      copyBtn.textContent = "Copied!";
+      copyBtn.textContent = "Copied";
       setTimeout(() => (copyBtn.textContent = "Copy prompt"), 1800);
     };
+
+    // Interactive Orbital Sandbox
+    const wrap = document.getElementById("stageWrap");
+    const canvas = document.getElementById("orbitCanvas");
+    const ctx = canvas.getContext("2d");
+    const gSlider = document.getElementById("gSlider");
+    const tSlider = document.getElementById("tSlider");
+    const gVal = document.getElementById("gVal");
+    const tVal = document.getElementById("tVal");
+    const resetBtn = document.getElementById("resetOrbit");
+
+    const PALETTE = ["--cobalt", "--marigold", "--mint", "--coral"];
+    let W = 400, H = 380, dpr = 1;
+    let G = 1.0, maxTrail = 160;
+    let bodies = [];
+    let drag = null;
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function resize() {
+      const rect = wrap.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(240, rect.width);
+      H = Math.max(280, rect.height);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function seedBodies() {
+      const cx = W / 2, cy = H / 2;
+      const r1 = Math.min(W, H) * 0.25;
+      const r2 = Math.min(W, H) * 0.39;
+      const mu = 5200 * G;
+      bodies = [
+        { x: cx + r1, y: cy, vx: 0, vy: Math.sqrt(mu / r1), r: 6.5, colorVar: "--cobalt", trail: [] },
+        { x: cx - r2, y: cy, vx: 0, vy: -Math.sqrt(mu / r2) * 0.92, r: 5.5, colorVar: "--marigold", trail: [] }
+      ];
+    }
+
+    gSlider.oninput = () => { G = parseFloat(gSlider.value); gVal.textContent = G.toFixed(1); };
+    tSlider.oninput = () => { maxTrail = parseInt(tSlider.value, 10); tVal.textContent = String(maxTrail); };
+    resetBtn.onclick = () => seedBodies();
+
+    function pointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      canvas.setPointerCapture(e.pointerId);
+      const p = pointerPos(e);
+      drag = { x0: p.x, y0: p.y, x1: p.x, y1: p.y };
+    });
+    canvas.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const p = pointerPos(e);
+      drag.x1 = p.x;
+      drag.y1 = p.y;
+    });
+    canvas.addEventListener("pointerup", () => {
+      if (!drag) return;
+      const dx = drag.x0 - drag.x1;
+      const dy = drag.y0 - drag.y1;
+      const vx = Math.hypot(dx, dy) < 4 ? 0 : dx * 0.045;
+      const vy = Math.hypot(dx, dy) < 4 ? Math.sqrt((5200 * G) / Math.max(40, Math.hypot(drag.x0 - W/2, drag.y0 - H/2))) : dy * 0.045;
+      const colorVar = PALETTE[bodies.length % PALETTE.length];
+      bodies.push({ x: drag.x0, y: drag.y0, vx, vy, r: 5.5, colorVar, trail: [] });
+      if (bodies.length > 14) bodies.shift();
+      drag = null;
+    });
+
+    function step() {
+      const cx = W / 2, cy = H / 2;
+      const mu = 5200 * G;
+      const dt = 0.22;
+
+      for (const b of bodies) {
+        const dx = cx - b.x;
+        const dy = cy - b.y;
+        const distSq = dx * dx + dy * dy + 220;
+        const dist = Math.sqrt(distSq);
+        const accel = mu / distSq;
+        b.vx += (dx / dist) * accel * dt;
+        b.vy += (dy / dist) * accel * dt;
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.trail.push([b.x, b.y]);
+        while (b.trail.length > maxTrail) b.trail.shift();
+      }
+
+      ctx.clearRect(0, 0, W, H);
+
+      ctx.fillStyle = cssVar("--grid-dot");
+      const spacing = 24;
+      for (let x = spacing; x < W; x += spacing) {
+        for (let y = spacing; y < H; y += spacing) {
+          ctx.fillRect(x, y, 1.5, 1.5);
+        }
+      }
+
+      ctx.strokeStyle = cssVar("--rule");
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx, 0); ctx.lineTo(cx, H);
+      ctx.moveTo(0, cy); ctx.lineTo(W, cy);
+      ctx.stroke();
+
+      for (const b of bodies) {
+        const col = cssVar(b.colorVar);
+        if (b.trail.length > 1) {
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.6;
+          ctx.globalAlpha = 0.55;
+          ctx.beginPath();
+          ctx.moveTo(b.trail[0][0], b.trail[0][1]);
+          for (let i = 1; i < b.trail.length; i++) ctx.lineTo(b.trail[i][0], b.trail[i][1]);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = cssVar("--coral");
+      ctx.beginPath();
+      ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = cssVar("--ink");
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+      ctx.stroke();
+
+      if (drag) {
+        ctx.strokeStyle = cssVar("--ink");
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(drag.x0, drag.y0);
+        ctx.lineTo(drag.x1, drag.y1);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = cssVar("--ink");
+        ctx.beginPath();
+        ctx.arc(drag.x0, drag.y0, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    resize();
+    seedBodies();
+    window.addEventListener("resize", () => { resize(); });
+    requestAnimationFrame(step);
   </script>
 </body>
 </html>
