@@ -382,6 +382,7 @@
         <span>Kūkai</span>
       </a>
       <nav class="nav">
+        <a href="/voices">Voices</a>
         <a href="https://github.com/kukai-school/kukai" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/kukai-school/kukai/blob/main/DEPLOY.md" target="_blank" rel="noopener">DEPLOY.md</a>
         <button id="themeBtn" class="btn-flat" title="Toggle Light / Dark">Dark</button>
@@ -513,8 +514,8 @@
         <pre id="agentPrompt" class="prompt-text">Set up a private Kūkai instance for me by reading and following DEPLOY.md from https://github.com/kukai-school/kukai.
 
 1. Run pre-flight checks first (boxd CLI, boxd login &amp; active org, Antigravity integration, and GEMINI_API_KEY in boxd env with the right scope for private VMs). Walk me step-by-step through installing or signing up for anything missing — never ask me to paste an API key into chat.
-2. Then interview me briefly (2–3 natural questions, not a giant form) about who this Kūkai is for (myself as an adult or a child/student), languages &amp; timezone, what we want to explore and how they learn best, a fitting philosophy preset &amp; companion voice, optional rhythm/quiet hours, 2–3 starter Learning Streams, and custom domains/devices.
-3. Provision the boxd VM, configure isolated HTTPS origins, preload our tailored profile/philosophy/starter streams (or leave the 3-step In-Browser Onboarding Wizard ready if I prefer), verify /health, and give me the ready-to-open Studio links and device install steps.</pre>
+2. Then interview me briefly (2–3 natural beats, not a giant form) about who this Kūkai is for (myself as an adult or a child/student), languages &amp; timezone, what we want to explore and how they learn best, a fitting philosophy preset &amp; companion voice (I can preview voices at https://kukai.school/voices), 2–4 starter Learning Streams, and devices/custom domains. Keep guardrails off by default unless I ask for them.
+3. Provision the boxd VM without cloning the repo onto my laptop, configure isolated HTTPS origins, preload our tailored config.json + philosophy.yaml + learner_profile.md + starter Learning Streams directly on the VM, verify /health, and give me my ready-to-open Studio link(s) and device install steps.</pre>
       </div>
     </section>
 
