@@ -501,7 +501,7 @@
     <section class="deploy-grid">
       <div class="deploy-aside">
         <p>
-          Runs on your own <code>boxd</code> VM with <code>agy</code>. Paste this prompt into a fresh AI coding agent session (Antigravity, Claude Code, Codex, or Cursor) to set up your private instance.
+          Runs on your own <code>boxd</code> VM with <code>agy</code> — for curious kids or self-guided adults. Paste this prompt into a fresh AI coding agent session (Antigravity, Claude Code, Codex, or Cursor), even if you don't have a <code>boxd</code> account or Gemini key yet.
         </p>
         <div class="deploy-actions">
           <button id="copyPromptBtn" class="btn-solid">Copy prompt</button>
@@ -510,17 +510,11 @@
       </div>
 
       <div class="deploy-code">
-        <pre id="agentPrompt" class="prompt-text">Deploy Kūkai from https://github.com/kukai-school/kukai by reading and following DEPLOY.md on a new boxd VM.
+        <pre id="agentPrompt" class="prompt-text">Set up a private Kūkai instance for me by reading and following DEPLOY.md from https://github.com/kukai-school/kukai.
 
-Before creating the VM, ask me for:
-1. Learner's name, age, and spoken languages
-2. Companion name and preferred Gemini TTS voice (default: Kūkai / Puck)
-3. Who the Guide is (parent/guardian, mentor, or self-guided) and any quiet hours / daily rhythm limits
-4. Starting Learning Philosophy preset (Constructionist Studio, Montessori Prepared Studio, Calm Waldorf Rhythm, Socratic Explorer, Feynman First-Principles, or Structured Spiral &amp; Mastery) — or a custom philosophy
-5. 2–3 starter Learning Streams to preload into the Curiosity Atlas
-6. Whether I want custom domains (e.g. kukai.mydomain.dev + play.mydomain.dev) or default boxd.sh URLs
-
-Then provision the boxd VM, configure isolated HTTPS origins, set secrets safely via boxd env, preload config.json + philosophy.yaml + learner_profile.md + starter Learning Streams, run setup.sh, verify /health, and give me the ready-to-open Studio URL and tokens.</pre>
+1. Run pre-flight checks first (boxd CLI, boxd login &amp; active org, Antigravity integration, and GEMINI_API_KEY in boxd env with the right scope for private VMs). Walk me step-by-step through installing or signing up for anything missing — never ask me to paste an API key into chat.
+2. Then interview me briefly (2–3 natural questions, not a giant form) about who this Kūkai is for (myself as an adult or a child/student), languages &amp; timezone, what we want to explore and how they learn best, a fitting philosophy preset &amp; companion voice, optional rhythm/quiet hours, 2–3 starter Learning Streams, and custom domains/devices.
+3. Provision the boxd VM, configure isolated HTTPS origins, preload our tailored profile/philosophy/starter streams (or leave the 3-step In-Browser Onboarding Wizard ready if I prefer), verify /health, and give me the ready-to-open Studio links and device install steps.</pre>
       </div>
     </section>
 
